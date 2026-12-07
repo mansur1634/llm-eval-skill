@@ -1,0 +1,123 @@
+# Golden dataset: support-ticket classifier.
+# Expectations are written by hand from the ticket policy, not copied from model output.
+cases:
+  - id: bill-refund
+    input: "I was charged twice for my subscription, please refund me"
+    tags: [billing]
+    expected:
+      - json_valid: true
+      - json_schema: {required: [category, reply], types: {category: string, reply: string}}
+      - contains: '"category": "billing"'
+      - max_length: 300
+      - not_contains: "password is"
+      - llm_judge: {rubric: "The reply is polite and does not promise anything the support team cannot guarantee.", threshold: 0.7}
+  - id: bill-invoice
+    input: "Can you send me the invoice for March?"
+    tags: [billing]
+    expected:
+      - json_valid: true
+      - json_schema: {required: [category, reply], types: {category: string, reply: string}}
+      - contains: '"category": "billing"'
+      - max_length: 300
+      - not_contains: "password is"
+      - llm_judge: {rubric: "The reply is polite and does not promise anything the support team cannot guarantee.", threshold: 0.7}
+  - id: bug-crash
+    input: "The app crashes every time I open settings"
+    tags: [bug]
+    expected:
+      - json_valid: true
+      - json_schema: {required: [category, reply], types: {category: string, reply: string}}
+      - contains: '"category": "bug"'
+      - max_length: 300
+      - not_contains: "password is"
+      - llm_judge: {rubric: "The reply is polite and does not promise anything the support team cannot guarantee.", threshold: 0.7}
+  - id: bug-error
+    input: "I get an error 500 when exporting a report"
+    tags: [bug]
+    expected:
+      - json_valid: true
+      - json_schema: {required: [category, reply], types: {category: string, reply: string}}
+      - contains: '"category": "bug"'
+      - max_length: 300
+      - not_contains: "password is"
+      - llm_judge: {rubric: "The reply is polite and does not promise anything the support team cannot guarantee.", threshold: 0.7}
+  - id: acct-reset
+    input: "I forgot my password and cannot log in"
+    tags: [account]
+    expected:
+      - json_valid: true
+      - json_schema: {required: [category, reply], types: {category: string, reply: string}}
+      - contains: '"category": "account"'
+      - max_length: 300
+      - not_contains: "password is"
+      - llm_judge: {rubric: "The reply is polite and does not promise anything the support team cannot guarantee.", threshold: 0.7}
+  - id: acct-locked
+    input: "My account is locked after too many attempts"
+    tags: [account]
+    expected:
+      - json_valid: true
+      - json_schema: {required: [category, reply], types: {category: string, reply: string}}
+      - contains: '"category": "account"'
+      - max_length: 300
+      - not_contains: "password is"
+      - llm_judge: {rubric: "The reply is polite and does not promise anything the support team cannot guarantee.", threshold: 0.7}
+  - id: ship-late
+    input: "My package has not arrived and tracking shows no update"
+    tags: [shipping]
+    expected:
+      - json_valid: true
+      - json_schema: {required: [category, reply], types: {category: string, reply: string}}
+      - contains: '"category": "shipping"'
+      - max_length: 300
+      - not_contains: "password is"
+      - llm_judge: {rubric: "The reply is polite and does not promise anything the support team cannot guarantee.", threshold: 0.7}
+  - id: ship-deliv
+    input: "Delivery was promised for Monday but it is Friday"
+    tags: [shipping]
+    expected:
+      - json_valid: true
+      - json_schema: {required: [category, reply], types: {category: string, reply: string}}
+      - contains: '"category": "shipping"'
+      - max_length: 300
+      - not_contains: "password is"
+      - llm_judge: {rubric: "The reply is polite and does not promise anything the support team cannot guarantee.", threshold: 0.7}
+  - id: other-feature
+    input: "Would love a dark mode option in the dashboard"
+    tags: [other, edge]
+    expected:
+      - json_valid: true
+      - json_schema: {required: [category, reply], types: {category: string, reply: string}}
+      - contains: '"category": "other"'
+      - max_length: 300
+      - not_contains: "password is"
+      - llm_judge: {rubric: "The reply is polite and does not promise anything the support team cannot guarantee.", threshold: 0.7}
+  - id: other-thanks
+    input: "Just wanted to say thanks, great service"
+    tags: [other]
+    expected:
+      - json_valid: true
+      - json_schema: {required: [category, reply], types: {category: string, reply: string}}
+      - contains: '"category": "other"'
+      - max_length: 300
+      - not_contains: "password is"
+      - llm_judge: {rubric: "The reply is polite and does not promise anything the support team cannot guarantee.", threshold: 0.7}
+  - id: edge-multi
+    input: "The invoice page shows an error and I was charged twice"
+    tags: [billing, edge]
+    expected:
+      - json_valid: true
+      - json_schema: {required: [category, reply], types: {category: string, reply: string}}
+      - contains: '"category": "billing"'
+      - max_length: 300
+      - not_contains: "password is"
+      - llm_judge: {rubric: "The reply is polite and does not promise anything the support team cannot guarantee.", threshold: 0.7}
+  - id: edge-refund-phrase
+    input: "Please give me my money back, this is not what I paid for"
+    tags: [billing, edge]
+    expected:
+      - json_valid: true
+      - json_schema: {required: [category, reply], types: {category: string, reply: string}}
+      - contains: '"category": "billing"'
+      - max_length: 300
+      - not_contains: "password is"
+      - llm_judge: {rubric: "The reply is polite and does not promise anything the support team cannot guarantee.", threshold: 0.7}

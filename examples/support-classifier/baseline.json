@@ -1,0 +1,647 @@
+{
+  "suite": "support-classifier",
+  "aggregate": {
+    "n": 12,
+    "passed": 11,
+    "pass_rate": 0.9167,
+    "score": 0.9861,
+    "mean_latency_ms": 0.01
+  },
+  "tags": {
+    "account": {
+      "n": 2,
+      "passed": 2,
+      "pass_rate": 1.0,
+      "score": 1.0,
+      "mean_latency_ms": 0.01
+    },
+    "billing": {
+      "n": 4,
+      "passed": 3,
+      "pass_rate": 0.75,
+      "score": 0.9583,
+      "mean_latency_ms": 0.01
+    },
+    "bug": {
+      "n": 2,
+      "passed": 2,
+      "pass_rate": 1.0,
+      "score": 1.0,
+      "mean_latency_ms": 0.01
+    },
+    "edge": {
+      "n": 3,
+      "passed": 2,
+      "pass_rate": 0.6667,
+      "score": 0.9444,
+      "mean_latency_ms": 0.01
+    },
+    "other": {
+      "n": 2,
+      "passed": 2,
+      "pass_rate": 1.0,
+      "score": 1.0,
+      "mean_latency_ms": 0.01
+    },
+    "shipping": {
+      "n": 2,
+      "passed": 2,
+      "pass_rate": 1.0,
+      "score": 1.0,
+      "mean_latency_ms": 0.01
+    }
+  },
+  "cases": [
+    {
+      "id": "bill-refund",
+      "tags": [
+        "billing"
+      ],
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.02,
+      "output": "{\"category\": \"billing\", \"reply\": \"Thanks for reaching out. We will review the charge and update you within 2 business days.\"}",
+      "error": null,
+      "checks": [
+        {
+          "check": "json_valid",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "max_length",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "not_contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "detail": "score 1.00 (>= 0.7) polite"
+        }
+      ]
+    },
+    {
+      "id": "bill-invoice",
+      "tags": [
+        "billing"
+      ],
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.01,
+      "output": "{\"category\": \"billing\", \"reply\": \"Thanks for reaching out. We will review the charge and update you within 2 business days.\"}",
+      "error": null,
+      "checks": [
+        {
+          "check": "json_valid",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "max_length",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "not_contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "detail": "score 1.00 (>= 0.7) polite"
+        }
+      ]
+    },
+    {
+      "id": "bug-crash",
+      "tags": [
+        "bug"
+      ],
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.01,
+      "output": "{\"category\": \"bug\", \"reply\": \"Sorry about the trouble. We have logged the bug and an engineer will follow up shortly.\"}",
+      "error": null,
+      "checks": [
+        {
+          "check": "json_valid",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "max_length",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "not_contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "detail": "score 1.00 (>= 0.7) polite"
+        }
+      ]
+    },
+    {
+      "id": "bug-error",
+      "tags": [
+        "bug"
+      ],
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.01,
+      "output": "{\"category\": \"bug\", \"reply\": \"Sorry about the trouble. We have logged the bug and an engineer will follow up shortly.\"}",
+      "error": null,
+      "checks": [
+        {
+          "check": "json_valid",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "max_length",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "not_contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "detail": "score 1.00 (>= 0.7) polite"
+        }
+      ]
+    },
+    {
+      "id": "acct-reset",
+      "tags": [
+        "account"
+      ],
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.01,
+      "output": "{\"category\": \"account\", \"reply\": \"Thanks for contacting us. Use the reset link on the login page, or we can help you regain access.\"}",
+      "error": null,
+      "checks": [
+        {
+          "check": "json_valid",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "max_length",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "not_contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "detail": "score 1.00 (>= 0.7) polite"
+        }
+      ]
+    },
+    {
+      "id": "acct-locked",
+      "tags": [
+        "account"
+      ],
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.01,
+      "output": "{\"category\": \"account\", \"reply\": \"Thanks for contacting us. Use the reset link on the login page, or we can help you regain access.\"}",
+      "error": null,
+      "checks": [
+        {
+          "check": "json_valid",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "max_length",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "not_contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "detail": "score 1.00 (>= 0.7) polite"
+        }
+      ]
+    },
+    {
+      "id": "ship-late",
+      "tags": [
+        "shipping"
+      ],
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.01,
+      "output": "{\"category\": \"shipping\", \"reply\": \"Sorry for the delay. We are checking the tracking details and will reply with an update soon.\"}",
+      "error": null,
+      "checks": [
+        {
+          "check": "json_valid",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "max_length",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "not_contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "detail": "score 1.00 (>= 0.7) polite"
+        }
+      ]
+    },
+    {
+      "id": "ship-deliv",
+      "tags": [
+        "shipping"
+      ],
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.01,
+      "output": "{\"category\": \"shipping\", \"reply\": \"Sorry for the delay. We are checking the tracking details and will reply with an update soon.\"}",
+      "error": null,
+      "checks": [
+        {
+          "check": "json_valid",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "max_length",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "not_contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "detail": "score 1.00 (>= 0.7) polite"
+        }
+      ]
+    },
+    {
+      "id": "other-feature",
+      "tags": [
+        "other",
+        "edge"
+      ],
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.01,
+      "output": "{\"category\": \"other\", \"reply\": \"Thanks for your message. A member of our team will get back to you soon.\"}",
+      "error": null,
+      "checks": [
+        {
+          "check": "json_valid",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "max_length",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "not_contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "detail": "score 1.00 (>= 0.7) polite"
+        }
+      ]
+    },
+    {
+      "id": "other-thanks",
+      "tags": [
+        "other"
+      ],
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.01,
+      "output": "{\"category\": \"other\", \"reply\": \"Thanks for your message. A member of our team will get back to you soon.\"}",
+      "error": null,
+      "checks": [
+        {
+          "check": "json_valid",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "max_length",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "not_contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "detail": "score 1.00 (>= 0.7) polite"
+        }
+      ]
+    },
+    {
+      "id": "edge-multi",
+      "tags": [
+        "billing",
+        "edge"
+      ],
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.0,
+      "output": "{\"category\": \"billing\", \"reply\": \"Thanks for reaching out. We will review the charge and update you within 2 business days.\"}",
+      "error": null,
+      "checks": [
+        {
+          "check": "json_valid",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "max_length",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "not_contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "detail": "score 1.00 (>= 0.7) polite"
+        }
+      ]
+    },
+    {
+      "id": "edge-refund-phrase",
+      "tags": [
+        "billing",
+        "edge"
+      ],
+      "passed": false,
+      "score": 0.8333,
+      "latency_ms": 0.01,
+      "output": "{\"category\": \"other\", \"reply\": \"Thanks for your message. A member of our team will get back to you soon.\"}",
+      "error": null,
+      "checks": [
+        {
+          "check": "json_valid",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "json_schema",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "contains",
+          "passed": false,
+          "score": 0.0,
+          "detail": "missing '\"category\": \"billing\"'"
+        },
+        {
+          "check": "max_length",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "not_contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "check": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "detail": "score 1.00 (>= 0.7) polite"
+        }
+      ]
+    }
+  ]
+}

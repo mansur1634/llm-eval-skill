@@ -1,0 +1,29 @@
+name: ci
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: pip install -e ".[dev]"
+      - name: Unit tests
+        run: pytest -q
+      - name: Run example eval suite
+        run: python -m evalkit run --suite examples/support-classifier/suite.py --out results/results.json --report results/report.md
+      - name: Regression gate vs committed baseline
+        run: python -m evalkit compare results/results.json examples/support-classifier/baseline.json --max-drop 0.02
+      - name: Upload report
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report-${{ matrix.python-version }}
+          path: results/

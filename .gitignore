@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+# eval outputs; the committed example baseline lives at examples/support-classifier/baseline.json
+results/
